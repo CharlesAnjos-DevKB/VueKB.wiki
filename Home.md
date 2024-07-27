@@ -133,7 +133,7 @@ const app = Vue.createApp({
 
 ### Access Vue data through Vue functions
 
-Data defined on the Vue instance can only be accessed by functions defined on the Vue instance through the *this* object, which represents the Vue instance internally
+Data defined on the Vue instance can only be accessed by functions defined on the Vue instance through the **this** object, which represents the Vue instance internally
 
 1. In your Vue app script:
 ```javascript
@@ -188,6 +188,6 @@ const app = Vue.createApp({
     ...
 ```
 
-Nevertheless, this SHOULD NOT BE DONE, because you will be intruducing a security flaw by allowing your app to execute HTML code directly, without any checks.
+Nevertheless, this **SHOULD NOT BE DONE**, because you will be **intruducing a security flaw** by allowing your app to execute HTML code directly, without any checks.
 
 ## Repos with basic implementations

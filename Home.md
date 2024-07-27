@@ -58,7 +58,7 @@ app.mount('#my-vue-app');
 
 ### Data Interpolation / Binding
 
-Data interpolation is the access of data related to the Vue instance through the connected HTML element. It can be done directly or via data binding.
+Data interpolation is the access of data related to the Vue instance through the connected HTML element. It can be done via the interpolation operator ( {{ }} ) or via data binding directive (v-bind).
 
 1. In your Vue app script:
 

@@ -1,4 +1,4 @@
-# CharlesAnjos' Vue3KB
+# CharlesAnjos' Vue3 KB
 
 ## Introduction
 
@@ -332,6 +332,38 @@ This can be achieved with the native Javascript method *preventDefault()* which 
         <input type="text">
         <button>Sign Up</button>
       </form>
+    </section>
+    ...
+```
+
+### Locking content from updating
+
+It might be desirable to stop some value from updating beyond the initial value. For that, the **v-once** directive can be used.
+
+1. In your Vue app script:
+```javascript
+  data() {
+    return {
+      counter: 0,
+      num: 5,
+    };
+  },
+  methods: {
+    add(num){
+      this.counter 
+  },
+```
+
+2. In your HTML file:
+
+```html
+    ...
+    <section id="my-vue-app">
+      ...
+      <button v-on:click="add(num)">Add {{ num }}</button>                         
+      <button v-on:click="reduce(num*2)">Reduce {{ num*2 }}</button>
+      <p v-once>Result: {{ counter }}</p> <!-- This counter will not update beyond the initial value-->
+      <p>Result: {{ counter }}</p>
     </section>
     ...
 ```

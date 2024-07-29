@@ -326,7 +326,7 @@ This can be achieved with the native Javascript method *preventDefault()* which 
     ...
     <section id="my-vue-app">
       ...
-      <input v-on:input="setName" v-on:keyup.enter="confirmName" type="text"> <!-- Different HTML events have different event modifiers supported by Vue. Consult the docs for a complete list. -->
+      <input v-on:keyup.enter="confirmName" type="text"> <!-- Different HTML events have different event modifiers supported by Vue. Consult the docs for a complete list. -->
       <p>Your Name: {{ confirmedName }}</p>
       <form v-on:submit.prevent="submitForm"> <!-- Vue call of the prevent modifier -->
         <input type="text">

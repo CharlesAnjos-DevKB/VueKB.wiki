@@ -368,4 +368,22 @@ It might be desirable to stop some value from updating beyond the initial value.
     ...
 ```
 
+### Data Binding + Input Binding = Two Way Binding
+
+Very common are the cases where it is necessary to bind data to an input element and at the same time bind the value of this input to some data on your Vue app. In this case, you would declare your bindings like this:
+
+```html
+  <!-- this works, but it is long and annoying -->
+  <input type="text" v-bind:value="name" v-on:input="setName" />
+```
+
+with *v-bind* binding the data and *v-on* binding the input. So common this case is, Vue implemented a two-way binding, so you don't need to use both directives, just a shorter one. So instead of the code demonstrated above, you do this:
+
+```html
+  <!-- this also works, AND it is shorter and better -->
+  <input type="text" v-model="name"/>
+```
+
+This has the exact same effect as the other code above it: it binds to the data (variable *name*) and to the input (function *setName*). Quite handy. 
+
 ## Repos with basic implementations

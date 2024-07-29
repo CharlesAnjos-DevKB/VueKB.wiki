@@ -125,8 +125,8 @@ const app = Vue.createApp({
     <section id="my-vue-app">
       ...
       <!-- Functions can be accessed similarly to data previously shown -->
-      <p>{{ oneMethod() }}</p>
-      <p>{{ anotherMethod() }}</p>
+      <p>{{ oneMethod() }}</p> 
+      <p>{{ anotherMethod }}</p>
     </section>
     ...
 ```
@@ -189,5 +189,112 @@ const app = Vue.createApp({
 ```
 
 Nevertheless, this **SHOULD NOT BE DONE**, because you will be **intruducing a security flaw** by allowing your app to execute HTML code directly, without any checks.
+
+### Event binding
+
+Similarly to Data Binding, you can also bind events using the directive **v-on**, followed by semicolons and the name of the HTML event you want to bind to (click, mouseover, mouseout, etc.)
+
+1. In your Vue app script:
+```javascript
+...
+  data() {
+    return {
+      counter: 0,
+    };
+  },
+  methods: {
+    add(){
+      this.counter++;
+    },
+    reduce(){
+      this.counter--;
+    },
+  },
+...
+```
+
+2. In your HTML file:
+
+```html
+    ...
+    <section id="my-vue-app">
+      ...
+      <!-- The v-on directives in the next 2 elements binds clicks to this button to a javascript operation -->
+      <button v-on:click="add">Add</button>                         
+      <button v-on:click="reduce">Reduce</button>
+      <p>Result: {{ counter }}</p>
+    </section>
+    ...
+```
+
+### Passing Arguments though Event Binding
+It is possible to pass arguments through Event Binding.
+
+1. In your Vue app script:
+```javascript
+...
+  data() {
+    return {
+      counter: 0,
+    };
+  },
+  methods: {
+    add(num){
+      this.counter += num;
+    },
+    reduce(num){
+      this.counter -= num;
+    },
+  },
+...
+```
+
+2. In your HTML file:
+
+```html
+    ...
+    <section id="my-vue-app">
+      ...
+      <!-- Just include the arguments into the funtcion call as any conventional function call -->
+      <button v-on:click="add(num)">Add {{ num }}</button>                         
+      <button v-on:click="reduce(num*2)">Reduce {{ num*2 }}</button>
+      <p>Result: {{ counter }}</p>
+    </section>
+    ...
+```
+
+### Managing events via the native Event Object
+For more advanced event handling, it is possible to handle the events using the Event Object which is native to JavaScript. This allows for more complex behavior, i.e. receiving data from the elements, like field values in an input element.
+
+
+1. In your Vue app script:
+```javascript
+  data() {
+    return {
+      name: '',
+    };
+  },
+  methods: {
+    setName(event){ // event will be the Event Object sent by the page
+      this.name = event.target.value
+       // inside of the Event Object you have access to the Object parameters of the elements involved. target is the element which was the target of the event (in our case, the input element, from which the event is started) and inside of target element, the value parameter (which holds the content typed by the user on the field)
+    }
+  },
+```
+
+2. In your HTML file:
+
+```html
+    ...
+    <section id="my-vue-app">
+      ...
+      <!-- The event object is automatically included in the function call if there's no () on it. Putting () on the function call overwrites the list of parameters and removes the event object that would be sent by default. In this case, it is possible to include the parameter $event in the function call -->
+      <input v-on:input="setName" type="text">
+      <p>Your Name: {{ name }}</p>
+    </section>
+    ...
+```
+
+
 
 ## Repos with basic implementations

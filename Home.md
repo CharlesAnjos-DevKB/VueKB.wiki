@@ -295,6 +295,45 @@ For more advanced event handling, it is possible to handle the events using the 
     ...
 ```
 
+### Events and Modifiers
+Sometimes HTML events have results that are undesirable, i.e. automatic reload after clicking a button on a form. In such cases, it is necessary to modify the event to alter it's execution from the default.
+This can be achieved with the native Javascript method *preventDefault()* which is present in the default Event Object, but Vue also has a solution for this: you can call event modifiers in the *v-on* directive call by adding a dot after the name of the event.
 
+1. In your Vue app script:
+```javascript
+  data() {
+    return {
+      name: '',
+    };
+  },
+  methods: {
+    setName(event){
+      this.name = event.target.value;
+    },
+    confirmName(event){
+      this.confirmedName = this.name;
+    },
+    submitForm(event){
+      event.preventDefault(); // native JavaScript method to modify the default process of an event.    Not necessary if you call the modifier from the Vue directive.
+      alert('Submitted!');
+    },
+  },
+```
+
+2. In your HTML file:
+
+```html
+    ...
+    <section id="my-vue-app">
+      ...
+      <input v-on:input="setName" v-on:keyup.enter="confirmName" type="text"> <!-- Different HTML events have different event modifiers supported by Vue. Consult the docs for a complete list. -->
+      <p>Your Name: {{ confirmedName }}</p>
+      <form v-on:submit.prevent="submitForm"> <!-- Vue call of the prevent modifier -->
+        <input type="text">
+        <button>Sign Up</button>
+      </form>
+    </section>
+    ...
+```
 
 ## Repos with basic implementations
